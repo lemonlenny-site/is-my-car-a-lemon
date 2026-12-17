@@ -1,0 +1,1 @@
+Q("gmc-hummer-ev",{},{"t":{"24V320":"The electric motors in the rear drive units may have insufficiently insulated wires that can contact each other, resulting in a loss of drive power.","26V494":"The high voltage battery may have an improperly secured internal module component."},"m":{"2022":{"electric":["26V494"]},"2024":{"electric":["24V320"]}}});

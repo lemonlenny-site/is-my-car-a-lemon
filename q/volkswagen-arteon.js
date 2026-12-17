@@ -1,0 +1,1 @@
+Q("volkswagen-arteon",{"2022":[["electric","The 005F Information Electronics Control Module which is the central infotainment computer, failed on my 2022 Volkswagen Arteon while under factory warranty.","09/2026"]]},{"t":{},"m":{}});

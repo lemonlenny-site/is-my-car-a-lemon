@@ -1,0 +1,1 @@
+Q("chevrolet-avalanche",{},{"t":{"21V054":"These inflators may explode due to propellant degradation occurring after long-term exposure to high absolute humidity, high temperatures, and high temperature cycling."},"m":{"2013":{"airbags":["21V054"]}}});

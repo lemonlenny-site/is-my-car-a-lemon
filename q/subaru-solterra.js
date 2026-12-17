@@ -1,0 +1,1 @@
+Q("subaru-solterra",{},{"t":{"25V577":"During certain HVAC system faults, such as electrical compressor failure, the defroster and defogger system may become inoperative."},"m":{"2025":{"glass":["25V577"]}}});

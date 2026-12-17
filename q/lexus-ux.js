@@ -1,0 +1,1 @@
+Q("lexus-ux",{"2024":[["body","Sunroof exploded while driving within 24 hours of buying a new vehicle. Nothing fell on the car. We were driving in the highway and we heard an explosion, when we got out of the car to look, we saw that the sunroof exploded.","06/2023"]]},{"t":{},"m":{}});

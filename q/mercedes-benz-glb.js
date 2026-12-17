@@ -1,0 +1,1 @@
+Q("mercedes-benz-glb",{},{"t":{"21V990":"The integral carrier that supports the front axle may corrode, causing it to fail."},"m":{"2021":{"electric":[],"suspension":["21V990"]},"2025":{"locks":[]}}});

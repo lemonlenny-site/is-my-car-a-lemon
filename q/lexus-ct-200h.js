@@ -1,0 +1,1 @@
+Q("lexus-ct-200h",{"2015":[["brakes","I noticed that the brakes felt a bit weird when engaged. I felt a touch on the brakes and heard as if the abs pump was pumping. Thinking it was something of a fluke, I didnt pay any further attention to it.","02/2024"]]},{"t":{},"m":{}});

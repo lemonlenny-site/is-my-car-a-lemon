@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask Lenny: Is My Car a Lemon?</title>
+<meta name="description" content="Find out how many complaints U.S. owners filed about your car, what breaks, and when. Free lookup for 326 models, 2013 to 2025.">
+<meta name="theme-color" content="#ffe51f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ask Lenny: Is my car a lemon?">
+<meta property="og:description" content="Find out how many complaints U.S. owners filed about your car, what breaks, and when. Free lookup for 326 models, 2013 to 2025.">
+<meta property="og:image" content="https://asklenny.nocward.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://asklenny.nocward.com/">
+<meta property="og:url" content="https://asklenny.nocward.com/">
+<style>
+@font-face{font-family:Anton;font-display:swap;src:url(fonts/anton.woff)}
+@font-face{font-family:DM;font-weight:100 1000;font-display:swap;src:url(fonts/dm.woff)}
+:root{--lemon:#ffe51f;--ink:#17160c;--gece:#20262e;--paper:#fffef9;--rule:#e2dfc8;--mute:#5f5b3f;--leaf:#2f6b34;--kir:#c3201b}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.5 DM,system-ui,sans-serif}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+.w{max-width:1060px;margin:0 auto;padding-left:24px;padding-right:24px}
+.bar{background:var(--paper)}
+.bar .w{display:flex;gap:6px 28px;flex-wrap:wrap;align-items:center;padding-top:10px;padding-bottom:10px}
+button{font:inherit;cursor:pointer}
+.bar b{display:flex;align-items:center;gap:12px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;margin-right:auto}.bar img{width:52px;height:52px}
+.bar a{color:var(--ink);text-decoration:none;font-size:17px;padding:10px 0}.bar a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#e0c400}
+.bar button{background:none;border:2px solid var(--ink);border-radius:8px;padding:6px 14px;min-height:40px;font-size:16px}
+.hero{position:relative;overflow:hidden;background:var(--lemon)}
+.hero:before{content:"";position:absolute;width:2600px;height:2600px;right:calc(50% + 245px);bottom:260px;transform:translate(50%,50%);background:repeating-conic-gradient(#f7d60a 0 7.5deg,transparent 7.5deg 15deg)}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px 40px;align-items:end}
+.hero img{display:block;width:calc(100% + 16px);max-width:none;height:auto;margin:40px 0 58px 10px}
+.hero .yaz{padding:56px 0 126px;align-self:center}
+h1{font-size:clamp(46px,7.4vw,88px)}h1 em{font-style:normal;color:var(--kir)}
+.lead{font-size:21px;max-width:30em;margin:16px 0 28px}
+.ara{margin:0 0 22px}.ara label{display:block;font-weight:700;margin-bottom:8px}
+.satir{display:flex;gap:10px}.satir .kutu{flex:1 1 auto;min-width:0}
+.git{flex:none;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:0 26px;font-weight:700;font-size:20px;min-height:64px}.git:hover{background:var(--kir)}
+#vin{text-transform:uppercase}#vin::placeholder{text-transform:none}#vmsg{margin:10px 0 0;background:#fff;border:3px solid var(--kir);border-radius:10px;padding:9px 14px;font-weight:700}.vnd{margin:8px 0 0;font-size:17px}#vf{scroll-margin-top:20px}
+.kutu{position:relative}.kutu input{width:100%;font:700 23px/1.3 DM,system-ui,sans-serif;color:var(--ink);background:#fff;border-radius:10px;padding:12px 18px;min-height:64px;border:3px solid var(--ink)}
+.kutu input::placeholder{color:var(--mute);font-weight:400}
+#oneri{color:var(--ink);position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:0;list-style:none;background:var(--paper);border:2px solid var(--ink);border-radius:10px;max-height:430px;overflow:auto}
+#oneri li{padding:11px 16px;min-height:50px;font-size:20px;cursor:pointer}#oneri li+li{border-top:1px solid var(--rule)}
+#oneri [aria-selected=true],#oneri [role=option]:hover{background:var(--lemon)}#oneri .yok{cursor:default;color:var(--mute)}
+.us{margin:20px 0 0;font-size:17px}
+.pick{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;font-size:19px}
+select{font:inherit;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:6px 10px;min-height:50px;font-weight:700;max-width:100%}
+:focus-visible{outline:4px solid var(--leaf);outline-offset:3px}
+.verdict{position:relative;margin-top:-72px;background:linear-gradient(transparent 72px,var(--paper) 72px);padding-bottom:30px;scroll-margin-top:16px}
+.verdict .kart{position:relative;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:48px 44px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 44px;align-items:center}
+.vk{grid-column:1/-1;border-top:2px solid var(--rule);padding-top:22px}.vk .acts{margin:12px 0}.vk p{margin:0;max-width:44em}
+.etiket{position:absolute;left:38px;top:-24px;margin:0;background:var(--kir);color:#fff;border:4px solid var(--ink);border-radius:10px;font:400 24px/1 Anton,Impact,sans-serif;padding:8px 16px 9px}
+.car{font-size:21px;margin:0 0 10px;color:var(--mute);font-weight:700}
+.lem{display:flex;gap:8px;margin:0 0 18px}
+.lem svg{width:min(17%,84px);height:auto}
+.on{fill:var(--lemon);stroke:var(--ink);stroke-width:2.5}.off{fill:none;stroke:#c3bf9f;stroke-width:2.5}
+.verdict h2{font-size:clamp(38px,5vw,60px)}
+.line{margin:12px 0 0;font-size:20px;max-width:28em}
+.count{font-size:clamp(64px,10vw,112px);font-variant-numeric:tabular-nums}
+.count+p{margin:6px 0 0;font-size:20px;max-width:24em}
+.one{font-weight:700}
+.verdict:focus{outline:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.acts .act{margin:0}.act.iki{background:none;border:2px solid var(--ink)}
+.act{margin-top:22px;background:var(--lemon);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:12px 16px;font-weight:700;font-size:18px;min-height:52px}
+main{background:var(--paper)}
+section{padding:60px 0;scroll-margin-top:0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+section p{margin:0 0 14px;max-width:38em}
+.yrs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:end;height:310px;margin-top:26px}
+.yrs button{background:none;border:0;padding:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.yrs i{display:block;width:100%;background:#d8d4b4;border-radius:8px 8px 0 0;min-height:3px}
+.yrs button:hover i{background:#a9a47a}
+.yrs [aria-pressed=true] i{background:var(--lemon);box-shadow:inset 0 0 0 3px var(--ink)}
+.yrs [aria-pressed=true]{font-weight:700}
+.yrs span{padding:3px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 64px}
+.prob{list-style:none;margin:20px 0 0;padding:0}
+.prob li{margin-bottom:24px}.prob .ks{display:block;font-weight:400;font-size:17px;margin-top:9px;line-height:1.45}.ks p{margin:0 0 6px}.prob .ks b{font-variant-numeric:normal;white-space:normal}.ks p{overflow-wrap:anywhere}.ks .yok{color:var(--mute);margin:0}.ks summary{cursor:pointer;font-weight:700;padding:6px 0}
+.prob div{display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:21px}
+.prob b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prob i{display:block;height:14px;background:var(--lemon);box-shadow:inset 0 0 0 2px var(--ink);border-radius:7px;margin-top:6px}
+.miles{font-size:clamp(46px,6vw,68px);margin:18px 0 8px}
+.small{font-size:17px;color:var(--mute)}
+#q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
+blockquote{margin:0;padding:22px 24px;background:#fff;border:3px solid var(--ink);border-radius:18px;font-size:19px;position:relative;margin-bottom:20px;display:flex;flex-direction:column;justify-content:space-between}
+.uc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 44px;margin:26px 0 10px}.uc h3{font-size:22px;margin:0 0 8px}
+blockquote:before,blockquote:after{content:"";position:absolute;left:34px;top:100%;border:solid transparent;border-width:20px 24px 0 0;border-top-color:var(--ink)}blockquote:after{left:37px;border-width:13px 15.5px 0 0;border-top-color:#fff}
+blockquote footer{font-size:16px;color:var(--mute);margin-top:14px}
+a{color:var(--leaf);font-weight:700;text-underline-offset:3px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 24px;margin-top:22px}.vids a{color:var(--ink);text-decoration:none;font-size:19px;line-height:1.35;display:block}.vids .res{display:block;position:relative;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--ink);margin-bottom:12px}.vids img{width:100%;height:100%;object-fit:cover;display:block}.vids .oy{display:inline-block;width:30px;height:21px;border-radius:6px;vertical-align:-4px;margin-right:9px;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 21'%3E%3Cpath d='M12 5.5v10l8-5z' fill='%23ffe51f'/%3E%3C/svg%3E")}.vids a:hover,.vids a:focus-visible{text-decoration:underline}
+.rec{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.rec .big{font-size:84px}
+.rec div{flex:1 1 300px}
+.end{background:var(--gece);color:#fff;padding:54px 0 60px}.end .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 36px;align-items:center}.end img{width:150px;height:150px}
+.end a{display:inline-block;background:var(--lemon);color:var(--ink);text-decoration:none;border-radius:10px;padding:13px 22px}.end a:hover{background:#fff}.end .alt{color:#c9ced4;grid-column:1/-1}.alt{margin:28px 0 0;font-size:17px}
+.yrs .s{font-size:15px;color:var(--mute);padding-top:0}
+.riv{list-style:none;margin:22px 0 0;padding:0}
+.riv button{width:100%;background:none;border:0;border-bottom:1px solid var(--rule);color:inherit;display:grid;grid-template-columns:minmax(0,1fr) 170px 92px;gap:16px;align-items:center;padding:8px 10px;min-height:56px;text-align:left;font-size:20px}
+.riv button:hover{background:#f4efcb}.riv [aria-current=true]{background:var(--lemon);font-weight:700}
+.riv .l{display:flex;gap:4px}.riv svg{width:30px;height:24px}.riv .on{fill:#f2cf00;stroke:var(--ink);stroke-width:3}.riv .off{stroke:#b9b48a;stroke-width:3}
+.riv .v{text-align:right;font-variant-numeric:tabular-nums}
+.hd{display:flex;justify-content:flex-end;font-size:16px;color:var(--mute);padding:14px 10px 0}
+#sour button,#sweet button{grid-template-columns:minmax(0,1fr) auto 52px}#sour svg,#sweet svg{width:22px;height:18px}
+@media(max-width:700px){#sour button,#sweet button{grid-template-columns:minmax(0,1fr) auto}}
+#card{display:none}
+@media(max-width:760px){
+ .pick{font-size:18px;gap:10px}.pick span{width:100%}.pick select{flex:1 1 auto;min-width:0;padding:6px 8px}#car{flex-basis:100%}
+ body{font-size:18px}.hero .w{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero .yaz{order:-1;padding:28px 0 18px}.hero img{width:min(84%,340px);margin:0 auto 24px}.hero:before{right:50%;bottom:150px}.hero h1{font-size:clamp(44px,14vw,66px)}.verdict{margin-top:-34px;background:linear-gradient(transparent 34px,var(--paper) 34px)}.etiket{left:20px}.satir{flex-wrap:wrap}.satir .kutu{flex:1 1 100%}.git{width:100%;min-height:56px}
+ .bar .w{padding-left:20px;padding-right:20px;column-gap:10px}.bar b{font-size:22px;gap:9px}.bar img{width:42px;height:42px}.bar a{font-size:15px}.bar a{display:none}.bar a.yt{display:block}.verdict .w{padding-left:14px;padding-right:14px}.verdict .kart{padding:40px 20px 26px;border-radius:18px}section{padding:44px 0}.end .w{grid-template-columns:auto minmax(0,1fr);gap:18px}.end img{width:92px;height:92px}
+ .verdict .kart,.two{grid-template-columns:minmax(0,1fr)}
+ .yrs{display:block;height:auto}.yrs button{flex-direction:row;justify-content:flex-start;height:44px;width:100%;gap:10px}
+ .yrs i{height:24px;width:calc(var(--v)*(100% - 132px))!important;border-radius:0 8px 8px 0;order:2}.yrs .y{order:1;width:48px;text-align:left}.yrs .n{order:3}.yrs .s{display:none}
+ .riv button{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:18px}.riv .v{grid-row:1/3;grid-column:2}.riv svg{width:24px;height:19px}
+}
+@media(min-width:761px){.pick{gap:10px}.pick span{flex:none;width:100%}.pick select{flex:0 1 auto;min-width:0}.pick #yr{flex:none}.pick #car{flex:1 1 170px}.yrs i{height:calc(var(--v)*(100% - 94px))}.yrs .n{order:-1}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w"><b><img src="lenny.webp" alt="" width="52" height="52">Lemon Lenny</b><a href="#lists" data-t="n1">Best and worst</a><a href="#how" data-t="n2">How it works</a><a href="#vf" id="vbag" data-t="n3">VIN check</a><a class="yt" href="https://youtube.com/@TheLemonLenny" target="_blank" rel="noopener" data-t="yt">Watch on YouTube</a></div></div>
+<header class="hero"><div class="w">
+ <img src="lenny_ust.webp" alt="" width="920" height="719">
+ <div class="yaz"><h1><span data-t="h1a">Is my car a </span><em data-t="h1b">lemon?</em></h1>
+ <p class="lead" data-t="lead">Tell me what you drive. I'll show you how many complaints U.S. owners filed about it, what breaks, and when.</p>
+ <div class="ara"><label for="ara" data-t="al">Type your car</label>
+  <div class="satir"><div class="kutu"><input id="ara" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="oneri" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><ul id="oneri" role="listbox" hidden></ul></div><button id="git" class="git" data-t="go">Ask Lenny</button></div></div>
+ <form class="ara" id="vf"><label for="vin" data-t="vl1">Or check your VIN</label>
+  <div class="satir"><div class="kutu"><input id="vin" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" aria-describedby="vmsg vnd"></div><button class="git" data-t="vgo">Check VIN</button></div>
+  <p id="vmsg" role="alert" hidden></p><p class="vnd" id="vnd" data-t="vnd">It's on the dashboard by the windshield and on your insurance card. It stays in your browser.</p></form>
+ <div class="pick"><span data-t="drive">Or pick it from the list:</span>
+  <select id="yr"></select><select id="mk"></select><select id="car"></select></div>
+ <p class="us" data-t="us">326 models sold in the U.S., model years 2013 to 2025.</p></div>
+</div></header>
+<div class="verdict" aria-live="polite"><div class="w"><div class="kart"><p class="etiket" data-t="vt">Lenny's verdict</p>
+ <div><p class="car" id="name"></p><div class="lem" id="lem" role="img"></div><h2 id="vh"></h2><p class="line" id="vl"></p></div>
+ <div><div class="big count" id="cnt"></div><p id="cntl"></p><p class="one" id="one"></p><div class="acts"><button class="act" id="save" data-t="save">Save my lemon card</button><button class="act iki" id="pay"></button></div></div>
+ <div class="vk" id="vk" hidden><b data-t="vb">Two more free checks for this VIN</b><div class="acts"><button class="act iki" data-u="https://www.nhtsa.gov/recalls" data-t="vn">Open recalls at NHTSA</button><button class="act iki" data-u="https://www.nicb.org/vincheck" data-t="vs">Theft and salvage at NICB</button></div><p class="small" data-t="vi">Each button copies your VIN and opens the official page, so you can paste it there. The VIN stays in your browser. I don't save it or send it anywhere. NICB allows five searches a day.</p></div>
+</div></div></div>
+<main>
+ <section id="ys"><div class="w"><h2 data-t="yh">Was yours the bad year?</h2><p id="yl"></p><div class="yrs" id="yrs"></div></div></section>
+ <section id="ps"><div class="w two">
+  <div><h2 data-t="ph">What goes wrong</h2><p class="small" data-t="pl">Complaints that mention each part. One complaint can mention several. Where the maker has recalled that part, you'll see the defect in NHTSA's words. It may not be behind every complaint.</p><ul class="prob" id="prob"></ul></div>
+  <div id="mi"><h2 data-t="mh">When it happens</h2><div class="big miles" id="mm"></div><p id="ml"></p></div></div></section>
+ <section id="vs"><div class="w"><h2 id="vsh"></h2><p id="vsl"></p><div class="vids" id="vids"></div></div></section>
+ <section id="rv"><div class="w"><h2 id="rvh"></h2><p id="rvl"></p><div class="hd" data-t="per">Complaints per 10,000 sold</div><ul class="riv" style="margin-top:0" id="riv"></ul><button class="act" id="hep" style="background:none"></button></div></section>
+ <section id="qs"><div class="w"><h2 data-t="qh">In the owners' words</h2><p class="small" data-t="ql">Excerpts from complaints filed with NHTSA. The government does not verify them.</p><div id="q"></div></div></section>
+ <section><div class="w rec"><div class="big" id="rc" style="flex:none"></div><div><h2 data-t="rh">Recalls for this model year</h2><p data-t="rl">Not every recall covers every car. Your VIN tells you which ones are still open on yours, and recall repairs are free at the dealer.</p><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener" data-t="ra">Check your VIN free at NHTSA.gov</a></div></div></section>
+ <section id="lists"><div class="w two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+  <div><h2 data-t="sh">The sourest</h2><ul class="riv" id="sour"></ul></div><div><h2 data-t="wh">The sweetest</h2><ul class="riv" id="sweet"></ul></div></div>
+  <div class="w"><p class="small" style="margin-top:16px" data-t="sl">Compared with cars of the same model year, 2013 to 2023. One model appears once, with its most extreme year.</p></div></section>
+ <section id="how" style="border:0"><div class="w"><h2 data-t="hh">How the lemon score works</h2><div class="uc"><div><h3 data-t="a1">1. I count</h3><p data-t="h1p">I count the complaints owners filed with NHTSA, the U.S. auto safety agency, and divide by how many were sold. That way a best-seller isn't punished for being popular.</p></div><div><h3 data-t="a2">2. I compare</h3><p data-t="h2p">Then I compare it with the typical car of the same model year on this page. Three lemons is about average. Five means at least twice the usual rate.</p></div><div><h3 data-t="a3">3. What I can't tell you</h3><p data-t="h3p">Anyone can file a complaint, and news about a recall brings more of them. Sales are counted by calendar year, so model-year figures are my estimate. A high score doesn't mean your own car is defective, and it isn't a legal finding.</p></div></div><p id="tr"></p><p class="small" id="src"></p></div></section>
+</main>
+<div class="end"><div class="w"><img src="lenny.webp" alt="" width="150" height="150"><div><p class="big" style="font-size:clamp(28px,4vw,40px);margin:0 0 18px" data-t="eh">Want the stories behind the numbers?</p><a href="https://youtube.com/@TheLemonLenny" target="_blank" rel="noopener" data-t="ea">Watch Lemon Lenny on YouTube</a></div><p class="alt"><span data-t="ab">Made by Lemon Lenny, the YouTube channel about what it really feels like to own a car.</span><br><span data-t="pr">No account, no cookies, no tracking. The server keeps ordinary access logs.</span><br><span data-t="er">See a mistake? Tell me in a comment on any Lemon Lenny video.</span></p></div></div>
+<canvas id="card" width="1080" height="1350"></canvas>
+<noscript><p class="w">This page needs JavaScript to look up your car.</p></noscript>
+<script src="data.js?v=9560d3bb"></script>
+<script>
+const T={en:{
+ n1:'Best and worst',n2:'How it works',go:'Ask Lenny',vt:'Lenny\'s verdict',
+ vnm:c=>c+', from your VIN',vb:'Two more free checks for this VIN',vn:'Open recalls at NHTSA',vs:'Theft and salvage at NICB',vi:'Each button copies your VIN and opens the official page, so you can paste it there. The VIN stays in your browser. I don\'t save it or send it anywhere. NICB allows five searches a day.',vkop:'VIN copied',
+ vlen:n=>`A VIN has 17 characters. This one has ${n}.`,verr:'That VIN has a typo in it. Check it against the dashboard or your insurance card.',vyok:'I can\'t match that VIN to a car on this page. Try typing the car instead.',vyil:y=>`That VIN belongs to a ${y}. This page covers 2013 to 2025.`,vbek:'Reading your VIN...',h1a:'Is my car a ',h1b:'lemon?',a1:'1. I count',a2:'2. I compare',a3:'3. What I can\'t tell you',
+ yt:'Watch on YouTube',ex:'For example: ',share:'Share this car',copied:'Link copied',
+ us:'326 models sold in the U.S., model years 2013 to 2025.',
+ ab:'Made by Lemon Lenny, the YouTube channel about what it really feels like to own a car.',pr:'No account, no cookies, no tracking. The server keeps ordinary access logs.',er:'See a mistake? Tell me in a comment on any Lemon Lenny video.',
+ h1:'Ask Lenny: Is My Car a Lemon?',lead:'Tell me what you drive. I\'ll show you how many complaints U.S. owners filed about it, what breaks, and when.',drive:'Or pick it from the list:',al:'Type your car',n3:'VIN check',vl1:'Or check your VIN',vph:'17-character VIN',vgo:'Check VIN',vnd:'It\'s on the dashboard by the windshield and on your insurance card. It stays in your browser.',vbos:'Type or paste your VIN first.',ph_:'2018 Honda CR-V',yok:'I don\'t have that one. Try just the make or the model.',save:'Save my lemon card',
+ v:['','Barely a squeeze','A little sour','Middle of the bowl','Pucker up','That\'s a lemon'],
+ l:['','Hardly anybody is complaining. Keep changing the oil and don\'t brag.','Some gripes, nothing unusual. I\'d keep it.','About what you\'d expect. Know the weak spots below.','More complaints than it should have. Read the next part before your next repair.','Owners complain about this one at least twice as often as a typical car its age. Keep every receipt.'],
+ v0:'No score yet',l0:'I couldn\'t find solid sales figures for this one, or there are too few complaints, so I won\'t guess a score. What breaks is still below.',
+ young:' It\'s still a young car, so this can change.',
+ lem:p=>p?p+' out of 5 lemons':'No score yet',
+ cl:c=>`complaints on file with the U.S. government about the ${c}`,one:n=>`About 1 complaint for every ${n} sold.`,
+ yh:'Was yours the bad year?',yl:(m,w,wn)=>`Complaints for every 10,000 sold. The ${w} ${m} has the most, ${wn}. Newer cars have had less time to collect them, so the lemon score under each year compares cars of the same age. Tap a year to switch.`,
+ mis:y=>` ${y} is left out because its older complaints are missing from the government file.`,rvh:(y,c)=>`Against other ${y} ${c}s`,rvl:(a,b)=>`Number ${a} of ${b}, from fewest complaints to most. Tap one to see it.`,hep:n=>`Show all ${n}`,per:'Complaints per 10,000 sold',sh:'The sourest',wh:'The sweetest',sl:'Compared with cars of the same model year, 2013 to 2023. One model appears once, with its most extreme year.',
+ ph:'What goes wrong',pl:'Complaints that mention each part. One complaint can mention several. Where the maker has recalled that part, you\'ll see the defect in NHTSA\'s words. It may not be behind every complaint.',kz:i=>`Known defect in some of these cars, recall ${i}:`,kd:n=>n==1?'1 more known defect in this part':`${n} more known defects in this part`,ky:'No recall filed under this part for this model year.',kb:'NHTSA has a recall filed under this part. Check your VIN below to see if it covers your car.',
+ vsh:(t,m)=>(t<0?m.mk:t==1?'The '+m.ad:t==2?m.mk:t==3?'Electric cars':'Trucks')+' on my channel',vsl:(t,m)=>t<0?(t==-1?`In the first one I talk about the ${m.ad} itself. The rest are about ${m.mk}.`:`In the first ${-t} I talk about the ${m.ad} itself. The last one is about ${m.mk}.`):t==1?'Owner stories and repairs I\'ve covered. Some are about other model years.':t==2?'I haven\'t covered this exact model yet, so here\'s the brand.':t==3?'I haven\'t covered this exact model yet, so here\'s what other EV owners ran into.':'I haven\'t covered this exact model yet, so here\'s what other truck owners ran into.',
+ mh:'When it happens',ml:(n)=>`Half of the failures with a recorded mileage happened before this point, and half after. Based on ${n} complaints.`,mi:'miles',
+ qh:'In the owners\' words',ql:'Excerpts from complaints filed with NHTSA. The government does not verify them.',qf:(d,p)=>`Filed ${d}, about ${p}`,
+ rh:'Recalls for this model year',rl:'Not every recall covers every car. Your VIN tells you which ones are still open on yours, and recall repairs are free at the dealer.',ra:'Check your VIN free at NHTSA.gov',
+ hh:'How the lemon score works',
+ h1p:'I count the complaints owners filed with NHTSA, the U.S. auto safety agency, and divide by how many were sold. That way a best-seller isn\'t punished for being popular.',
+ h2p:'Then I compare it with the typical car of the same model year on this page. Three lemons is about average. Five means at least twice the usual rate.',
+ h3p:'Anyone can file a complaint, and news about a recall brings more of them. Sales are counted by calendar year, so model-year figures are my estimate. A high score doesn\'t mean your own car is defective, and it isn\'t a legal finding.',
+ trk:'For this truck, the maker reports light and heavy-duty sales together. I assume about 62% are light-duty and 38% heavy-duty.',tes:'Tesla doesn\'t report U.S. sales by model, so the sales figure behind this score is an outside estimate.',
+ cls:{'small car':'small car','compact car':'compact car','sedan':'sedan','large sedan':'large sedan','small luxury sedan':'small luxury sedan','large luxury sedan':'large luxury sedan','sports car':'sports car','small SUV':'small SUV','compact SUV':'compact SUV','midsize SUV':'midsize SUV','large SUV':'large SUV','small luxury SUV':'small luxury SUV','luxury SUV':'luxury SUV','large luxury SUV':'large luxury SUV','electric SUV':'electric SUV','electric car':'electric car','electric truck':'electric truck','midsize truck':'midsize truck','full-size truck':'full-size truck','heavy-duty truck':'heavy-duty truck','minivan':'minivan','van':'van'},
+ src:d=>`Complaints and recalls: NHTSA, downloaded ${d}. U.S. sales: the automakers' year-end sales reports and Wikipedia's article on each model (CC BY-SA 4.0). The estimates are mine. This page is not affiliated with NHTSA or any carmaker.`,
+ eh:'Want the stories behind the numbers?',ea:'Watch Lemon Lenny on YouTube',card:'Is yours a lemon?',cc:'complaints on file',cs:'Complaints: NHTSA, unverified. Sales: automakers, Wikipedia',
+ d:{engine:'Engine',trans:'Transmission and drivetrain',electric:'Electrical',steering:'Steering',brakes:'Brakes',fuel:'Fuel and propulsion',body:'Body, doors and hood',autobrake:'Automatic braking and crash warning',speed:'Speed control and acceleration',airbags:'Airbags',glass:'Windshield and wipers',suspension:'Suspension',lights:'Headlights and exterior lights',seats:'Seats',belts:'Seat belts',wheels:'Wheels and tires',camera:'Backup camera and sensors',lane:'Lane assist',stability:'Stability control',locks:'Locks and latches'}}};
+const $=i=>document.getElementById(i);
+const LP='M8 33C8 17 24 8 41 10c9 1 12 5 17 8 3 2 8 1 8 7 0 5-4 7-6 12-5 12-17 19-30 17C16 52 8 45 8 33Z',LF='M43 9C46 1 56-1 64 2 61 10 52 14 43 9Z';
+let L='en',car=D.modeller.find(m=>m.k=='honda-crv'),yr='2018',ornek=true;
+const N=n=>n.toLocaleString(L=='tr'?'tr-TR':'en-US');
+const MK=[...new Set(D.modeller.map(m=>m.mk))].sort();
+function hash(){ // #honda-crv-2018 ve istege bagli &tr
+ const h=location.hash.slice(1).split('&');if(T.tr&&h.includes('tr'))L='tr';
+ const i=h[0].lastIndexOf('-'),m=D.modeller.find(m=>m.k==h[0].slice(0,i));if(m&&m.y[h[0].slice(i+1)]){car=m;yr=h[0].slice(i+1);ornek=false}}
+hash();
+function fill(){
+ $('mk').replaceChildren(...MK.map(x=>new Option(x,x)));$('mk').value=car.mk;
+ $('car').replaceChildren(...D.modeller.filter(m=>m.mk==car.mk).sort((a,b)=>a.ad.localeCompare(b.ad,'en',{numeric:true})).map(m=>new Option(m.ad,m.k)));$('car').value=car.k;
+ const ys=Object.keys(car.y);if(!car.y[yr])yr=ys.reduce((a,b)=>Math.abs(b-yr)<Math.abs(a-yr)?b:a);
+ $('yr').replaceChildren(...ys.map(y=>new Option(y,y)));$('yr').value=yr}
+const lemons=p=>[1,2,3,4,5].map(i=>`<svg viewBox="0 -2 74 60" class="${i<=p?'on':'off'}" aria-hidden="true"><path d="${LP}"/><path d="${LF}" ${i<=p?'style="fill:#6fae4b"':''}/></svg>`).join('');
+function row(m,y,txt,right){const e=m.y[y],li=document.createElement('li'),b=document.createElement('button'),cur=m==car&&y==yr;
+ b.innerHTML=`<span>${txt}</span><span class="l" role="img" aria-label="${T[L].lem(e.p)}">${lemons(e.p)}</span><span class="v">${right}</span>`;
+ if(cur)b.setAttribute('aria-current','true');b.onclick=()=>{ornek=false;car=m;yr=y;draw();git()};li.append(b);return li}
+const one=e=>N(Math.round(1e4/e.o)<100?Math.round(1e4/e.o):Math.round(1e3/e.o)*10);
+const R1=n=>n==null?'':n<10?n.toLocaleString(L=='tr'?'tr-TR':'en-US',{maximumFractionDigits:1}):N(Math.round(n));
+const T10={};function top10(s){if(T10[s])return T10[s];const best=D.modeller.filter(m=>m.c!='van').map(m=>Object.entries(m.y).filter(([y,e])=>y<=2023&&e.p&&e.b>=20&&(s>0||e.n>=100)).map(([y,e])=>({m,y,x:e.x})).sort((a,b)=>s*(a.x-b.x))[0]).filter(Boolean);return T10[s]=best.sort((a,b)=>s*(a.x-b.x)).slice(0,10)}
+let tum=false,onceki=car,vin='',vinA='';
+function draw(){
+ if(car!=onceki){tum=false;onceki=car}fill();const t=T[L],e=car.y[yr],nm=`${yr} ${car.mk} ${car.ad}`,p=e.p;$('ara').placeholder=t.ph_;$('vin').placeholder=t.vph;vmesaj('');
+ document.documentElement.lang=L;document.title=t.h1;
+ document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t[x.dataset.t]);
+ if($('lang'))$('lang').textContent=t.btn;$('pay').textContent=t.share;[['mk','Make','Marka'],['car','Model','Model'],['yr','Year','Yıl']].forEach(([i,a,b])=>$(i).setAttribute('aria-label',L=='tr'?b:a));
+ if(vinA!=car.k+yr)vin='';$('vk').hidden=!vin;$('name').textContent=vin?t.vnm(nm):(ornek?t.ex:'')+nm;$('lem').setAttribute('aria-label',t.lem(p));$('lem').innerHTML=lemons(p);
+ $('lem').hidden=!p;$('vh').textContent=p?t.v[p]:t.v0;$('vl').textContent=p?t.l[p]+(+yr>=2024?t.young:''):t.l0;
+ $('cnt').textContent=N(e.n);$('cntl').textContent=t.cl(nm);$('one').textContent=e.n&&e.o!=null?t.one(one(e)):'';
+ const ys=Object.entries(car.y),mx=Math.max(...ys.map(a=>a[1].o),.1),w=ys.reduce((a,b)=>b[1].o>a[1].o?b:a);
+ $('ys').hidden=!ys.some(a=>a[1].o);$('yl').textContent=t.yl(car.ad,w[0],R1(w[1].o))+car.e.map(t.mis).join('');
+ $('yrs').replaceChildren(...ys.map(([y,a])=>{const b=document.createElement('button');b.setAttribute('aria-pressed',y==yr);b.setAttribute('aria-label',`${y}: ${a.o==null?'':R1(a.o)}, ${a.p?t.lem(a.p):t.v0}`);b.style.setProperty('--v',a.o/mx);b.innerHTML=`<span class="n">${a.o==null?'–':R1(a.o)}</span><i></i><span class="y">${y}</span><span class="s">${a.p?a.p+'/5':'–'}</span>`;b.onclick=()=>{ornek=false;yr=y;draw();[...$('yrs').children].find(c=>c.getAttribute('aria-pressed')=='true').focus({preventScroll:true})};return b}));
+ $('ps').hidden=!e.d.length&&!e.m;$('prob').parentNode.hidden=!e.d.length;$('prob').innerHTML=e.d.map(([k,n])=>`<li><div><span>${t.d[k]}</span><b>${N(n)}</b></div><i style="width:${n/e.d[0][1]*100}%"></i><div class="ks" data-p="${k}"></div></li>`).join('');
+ $('mi').hidden=!e.m;if(e.m){$('mm').textContent=N(e.m[0])+' '+t.mi;$('ml').textContent=t.ml(N(e.m[1]))}
+ const rv=D.modeller.filter(m=>m.c==car.c&&m.y[yr]&&m.y[yr].p).sort((a,b)=>a.y[yr].o-b.y[yr].o);
+ $('rv').hidden=!t.cls[car.c]||rv.length<3||!p;if(!$('rv').hidden){$('rvh').textContent=t.rvh(yr,t.cls[car.c]);const me=rv.indexOf(car),dar=!tum&&rv.length>9,ilk=dar?Math.max(0,Math.min(me-3,rv.length-7)):0;$('rvl').textContent=t.rvl(me+1,rv.length);$('hep').hidden=!dar;$('hep').textContent=t.hep(rv.length);$('riv').replaceChildren(...(dar?rv.slice(ilk,ilk+7):rv).map(m=>row(m,yr,m.mk+' '+m.ad,R1(m.y[yr].o))))}
+ for(const[i,s]of[['sour',-1],['sweet',1]])$(i).replaceChildren(...top10(s).map(o=>row(o.m,o.y,`${o.y} ${o.m.mk} ${o.m.ad}`,R1(o.m.y[o.y].o))));
+ videolar();sozler();
+ const ek='LH'.includes(car.f)&&car.f?t.trk:car.mk=='Tesla'?t.tes:'';$('tr').textContent=ek;$('tr').hidden=!ek;
+ $('rc').textContent=e.r;$('src').textContent=t.src(D.tarih);
+ if(!ornek||L=='tr')try{history.replaceState(null,'','#'+car.k+'-'+yr+(L=='tr'?'&tr':''))}catch(_){}
+}
+// sahip sozleri: sitede arac secilince q/<arac>.js yuklenir, onizlemede D.q icinde hazir
+const SZ=D.q||{},KZ=D.z||{};function Q(k,v,z){SZ[k]=v;KZ[k]=z;if(car.k==k)sozler()}
+function kusur(){const t=T[L],z=KZ[car.k];if(!(car.k in KZ))return;const y=z&&z.m[yr]||{};
+ document.querySelectorAll('.ks').forEach(d=>{const l=y[d.dataset.p]||[],e=(a,b,c)=>{const x=document.createElement(a);if(b)x.className=b;if(c)x.textContent=c;return x};
+  const bir=i=>{const p=e('p');p.append(e('b','',t.kz(i)),' “'+z.t[i]+'”');return p};
+  if(!l.length){d.replaceChildren(e('p','yok',d.dataset.p in y?t.kb:t.ky));return}d.replaceChildren(bir(l[0]));if(l.length>1){const x=e('details');x.append(e('summary','',t.kd(l.length-1)),...l.slice(1).map(bir));d.append(x)}})}
+function sozler(){
+ const k=car.k,s=SZ[k]&&SZ[k][yr]||[],t=T[L];
+ if(!(k in SZ)&&car.y[yr].s){SZ[k]=null;const c=document.createElement('script');c.src='q/'+k+'.js?v='+D.v;c.onerror=()=>{delete SZ[k];c.remove()};document.head.append(c)}
+ kusur();$('qs').hidden=!s.length;
+ $('q').replaceChildren(...s.map(([g,x,d])=>{const b=document.createElement('blockquote');b.textContent='“'+x+'”';const f=document.createElement('footer');f.textContent=t.qf(d,t.d[g].toLocaleLowerCase(L));b.append(f);return b}));
+}
+function videolar(){const v=car.v,t=T[L];$('vs').hidden=!v;if(!v)return;$('vsh').textContent=t.vsh(v[0],car);$('vsl').textContent=t.vsl(v[0],car);
+ if($('vids').dataset.k==v)return;$('vids').dataset.k=v;$('vids').replaceChildren(...v.slice(1).map(i=>{const a=document.createElement('a'),s=document.createElement('span'),g=new Image(400,225);a.href='https://www.youtube.com/watch?v='+i;a.target='_blank';a.rel='noopener';s.className='res';g.loading='lazy';g.alt='';g.src=(D.kp||'v/')+i+'.webp';const y=document.createElement('i');y.className='oy';s.append(g);a.append(s,y,D.vd[i]);return a}))}
+function git(){const v=document.querySelector('.verdict');v.tabIndex=-1;v.focus({preventScroll:true});v.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+// arama: "2018 crv", "chevy silverado", "f150"
+const TAKMA={chevrolet:'chevy',volkswagen:'vw',mercedesbenz:'mercedes benz merc',bmw:'bimmer',landrover:'range rover'};
+const duz=x=>x.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');
+const DZ=D.modeller.map(m=>{const a=duz(m.mk).replace(/ /g,''),b=duz(m.ad);return{m,k:(a+' '+(TAKMA[a]||'')+' '+b+' '+duz(m.ad.replace(/-/g,' '))+(m.ad.includes('&')?' and':'')).split(' ').filter(Boolean),j:a+b.replace(/ /g,''),b:b.replace(/ /g,'')}});
+let on=[],sec=-1,acele=false;
+// VIN: hane kontrolu ve tablo tarayicida, disariya bir sey gonderilmez
+const VT={};function VN(o){Object.assign(VT,o._);delete o._;for(const[k,l]of Object.entries(o)){const[w,...p]=l.split(' ');let x=w;VT[x]=k;for(const a of p){x=x.slice(0,8-a.length)+a;VT[x]=k}}VT.ok=1;if(document.activeElement==$('ara')||acele)goster();if(acele&&sec>=0)al(sec);acele=false;if(vbekle)vinGit()}
+const hane=v=>{let s=0;for(let i=0;i<17;i++)s+='0123456789.ABCDEFGH..JKLMN.P.R..STUVWXYZ'.indexOf(v[i])%10*'0123456789X'.indexOf('8765432X098765432'[i]);return '0123456789X'[s%11]==v[8]};
+function vinMi(q){const v=q.toUpperCase().replace(/[\s-]/g,''),w=v.replace(/[OQ]/g,'0').replace(/I/g,'1');if(v.length<11||v.length>19||!/^[A-Z0-9]+$/.test(v))return null;
+ if(v.length==17&&hane(w))return w;return /[IOQ]/.test(v)||!/[A-Z]/.test(v)||(v.match(/\d/g)||[]).length<3||/\s/.test(q.trim())&&ara(q).l.length?null:v}
+function vinCoz(v){const t=T[L];if(v.length!=17)return{h:t.vlen(v.length)};
+ if(!hane(v))return{h:t.verr};
+ if(!VT.ok){if(!VT.yuk){VT.yuk=1;const c=document.createElement('script');c.src='vin.js?v='+D.v;c.onerror=()=>{VT.yuk=0;c.remove();VT.ok=0};document.head.append(c)}return{h:t.vbek}}
+ const n='ABCDEFGHJKLMNPRSTVWXY123456789'.indexOf(v[9]),k=VT[v.slice(0,8)]||VT[v.slice(0,8)+v[9]],m=k&&D.modeller.find(m=>m.k==k),y=String(2010+n);
+ if(m&&m.y[y])return{m,y};const g=/\d/.test(v[6])&&!k?1980+n:2010+n;return{h:n>=0&&(g<2013||g>2025)?t.vyil(g):t.vyok}}
+$('hep').onclick=()=>{tum=true;draw();$('riv').querySelector('[aria-current]').focus({preventScroll:true})};
+// "es 350" -> ES, "c300" -> C-Class, "328i" -> 3 Series
+function cevir(q){return q.replace(/\b(es|is|rx|nx|gx|ux|gs|ls|lx|rc|ct|tx|rz) ?\d{3}h?\b/gi,'lexus $1').replace(/\b([ces]) ?\d{3}\b/gi,'mercedes $1class').replace(/\b(cla|gla|glb|glc|gle|gls|glk) ?\d{2,3}\b/gi,'mercedes $1').replace(/\b([23457])\d\d(i|xi|d|e|ix)\b/gi,'bmw $1series')}
+function ara(q){
+ q=cevir(q);let a=ara1(q);while(!a.l.length&&/\s/.test(q.trim())){q=q.trim().replace(/\s+\S+$/,'');const b=ara1(q);a={y:a.y||b.y,l:b.l}}return a}
+function ara1(q){
+ let y=null;const tk=duz(q.replace(/[-/]/g,'')).split(' ').filter(Boolean).filter(x=>{if(/^20[12]\d$/.test(x)&&!y){y=x;return false}return true});
+ const son=tk.join('');
+ return{y,l:(!tk.length?[]:DZ.map(z=>{let p=0;if(z.b==son||z.j==son)p=9;else if(z.b.startsWith(son))p=6;else if(tk.every(x=>z.k.some(w=>w.startsWith(x))||z.b.startsWith(x)))p=tk.length>1&&z.j.endsWith(tk[tk.length-1])?5:4;else if(tk.every(x=>z.j.includes(x)||z.k.some(w=>w.startsWith(x))))p=x3(tk)?2:0;return{z,p}}).filter(o=>o.p).sort((a,b)=>b.p-a.p||Object.values(b.z.m.y).reduce((t,e)=>t+e.n,0)-Object.values(a.z.m.y).reduce((t,e)=>t+e.n,0)).slice(0,8).map(o=>o.z.m))}}
+const x3=tk=>tk.every(x=>x.length>1);
+const yakin=(m,y)=>Object.keys(m.y).reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);
+function goster(){const q=$('ara').value.trim(),u=$('oneri');if(!q){kapat();return}
+ const vv=vinMi(q),vc=vv&&vinCoz(vv);
+ const a=vc?0:ara(q);on=vc?(vc.m?[{m:vc.m,y:vc.y,vin:vv}]:[]):a.l.map(m=>({m,y:yakin(m,a.y||yr)}));sec=on.length?0:-1;
+ u.replaceChildren(...(on.length?on.map((o,i)=>{const l=document.createElement('li');l.id='o'+i;l.setAttribute('role','option');l.setAttribute('aria-selected',i==sec);l.textContent=`${o.y} ${o.m.mk} ${o.m.ad}`;l.onpointerdown=e=>e.preventDefault();l.onclick=()=>al(i);return l}):!vc&&/^20\d*$/.test(q)?[]:[Object.assign(document.createElement('li'),{className:'yok',textContent:vc?vc.h:T[L].yok})]));
+ u.hidden=!u.children.length;$('ara').setAttribute('aria-expanded',!u.hidden);isaret()}
+function isaret(){[...$('oneri').children].forEach((l,i)=>{if(on.length)l.setAttribute('aria-selected',i==sec);if(i==sec)l.scrollIntoView({block:'nearest'})});if(sec<0)$('ara').removeAttribute('aria-activedescendant');else $('ara').setAttribute('aria-activedescendant','o'+sec)}
+function kapat(){$('oneri').hidden=true;$('ara').setAttribute('aria-expanded','false');$('ara').removeAttribute('aria-activedescendant')}
+function al(i){ornek=false;car=on[i].m;yr=on[i].y;vin=on[i].vin||'';vinA=car.k+yr;$('ara').value='';kapat();draw();git()}
+$('ara').oninput=goster;$('ara').onfocus=goster;$('ara').onblur=kapat;
+$('ara').onkeydown=e=>{if(e.key=='Escape')kapat();else if($('oneri').hidden)return;else if(e.key=='Enter'&&sec>=0){e.preventDefault();al(sec)}else if((e.key=='ArrowDown'||e.key=='ArrowUp')&&on.length){e.preventDefault();sec=(sec+(e.key=='ArrowDown'?1:-1)+on.length)%on.length;isaret()}};
+$('git').onclick=()=>{if(!$('ara').value.trim()){ornek=false;draw();git();return}acele=true;goster();if(sec>=0){acele=false;al(sec)}else{if(VT.ok||!VT.yuk)acele=false;$('ara').focus()}};
+// ayri VIN kutusu
+let vbekle=false;
+function vmesaj(h){$('vmsg').hidden=!h;$('vmsg').textContent=h||'';$('vin').setAttribute('aria-invalid',!!h)}
+function vinGit(){const h=$('vin').value.toUpperCase().replace(/[^A-Z0-9]/g,''),w=h.replace(/[OQ]/g,'0').replace(/I/g,'1');vbekle=false;
+ if(!h){vmesaj(T[L].vbos);$('vin').focus();return}
+ const v=h.length==17&&hane(w)?w:h,c=vinCoz(v);if(c.m){vmesaj('');ornek=false;car=c.m;yr=c.y;vin=v;vinA=car.k+yr;$('vin').value=v;draw();git();return}
+ vmesaj(c.h);if(v.length==17&&hane(v)&&!VT.ok)vbekle=true;else $('vin').focus()}
+$('vf').onsubmit=e=>{e.preventDefault();vinGit()};$('vin').oninput=()=>{vbekle=false;vmesaj('')};
+$('vbag').onclick=e=>{e.preventDefault();$('vf').scrollIntoView({block:'center'});$('vin').focus({preventScroll:true})};
+$('mk').onchange=e=>{ornek=false;car=D.modeller.filter(m=>m.mk==e.target.value).sort((a,b)=>b.y[yr]?1:-1)[0];draw()};
+$('car').onchange=e=>{ornek=false;car=D.modeller.find(m=>m.k==e.target.value);draw()};
+$('yr').onchange=e=>{ornek=false;yr=e.target.value;draw()};
+if($('lang'))$('lang').onclick=()=>{L=L=='en'?'tr':'en';draw()};
+addEventListener('hashchange',()=>{hash();draw()});
+async function card(){
+ await document.fonts.load('80px Anton');await document.fonts.load('700 40px DM');
+ const t=T[L],e=car.y[yr],p=e.p||0,c=$('card'),g=c.getContext('2d');
+ const fit=(s,f,z,w)=>{do g.font=f.replace('#',z);while(g.measureText(s).width>w&&(z-=2));g.fillText(s,70,0)};
+ const at=(y,fn)=>{g.save();g.translate(0,y);fn();g.restore()};
+ g.fillStyle='#ffe51f';g.fillRect(0,0,1080,1350);g.fillStyle='#17160c';g.fillRect(0,300,1080,800);
+ at(150,()=>fit(`${yr} ${car.mk}`,'#px Anton',100,940));at(260,()=>fit(car.ad,'#px Anton',100,940));
+ for(let i=0;i<5;i++){g.save();g.translate(70+i*190,370);g.scale(2.35,2.35);const a=new Path2D(LP),b=new Path2D(LF);if(i<p){g.fillStyle='#ffe51f';g.fill(a);g.fillStyle='#6fae4b';g.fill(b)}else{g.strokeStyle='#77734f';g.lineWidth=2.5;g.stroke(a);g.stroke(b)}g.restore()}
+ g.fillStyle='#ffe51f';at(640,()=>fit(p?t.v[p]:t.v0,'#px Anton',104,940));
+ g.fillStyle='#fff';at(880,()=>fit(N(e.n),'#px Anton',200,940));at(950,()=>fit(t.cc,'700 #px DM',46,940));
+ if(e.n&&e.o!=null)at(1040,()=>fit(t.one(one(e)),'500 #px DM',40,940));
+ g.fillStyle='#17160c';at(1200,()=>fit(t.card,'#px Anton',76,940));at(1255,()=>fit('Lemon Lenny · YouTube @TheLemonLenny','700 #px DM',36,940));at(1305,()=>fit(t.cs,'500 #px DM',28,940));
+ return c}
+$('pay').onclick=async()=>{const t=T[L],e=car.y[yr],u=location.href.split('#')[0]+'#'+car.k+'-'+yr,b=$('pay');
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:`${yr} ${car.mk} ${car.ad}: ${e.p?t.v[e.p]:t.v0}`,url:u})}catch(_){}return}
+ try{await navigator.clipboard.writeText(u);b.textContent=t.copied;setTimeout(()=>b.textContent=T[L].share,2000)}catch(_){prompt('',u)}};
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const t=T[L];try{navigator.clipboard.writeText(vin).then(()=>{b.textContent=t.vkop;setTimeout(()=>b.textContent=T[L][b.dataset.t],2500)},()=>{})}catch(_){}window.open(b.dataset.u,'_blank','noopener')});
+$('save').onclick=async()=>{const c=await card(),a=document.createElement('a');a.download=`lemon-card-${yr}-${car.k}.png`;a.href=c.toDataURL('image/png');a.click()};
+draw();
+</script>
+</body></html>

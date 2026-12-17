@@ -1,0 +1,1 @@
+Q("lexus-gs",{},{"t":{"26V222":"The low-pressure fuel pump inside the fuel tank may fail."},"m":{"2016":{"fuel":["26V222"]}}});

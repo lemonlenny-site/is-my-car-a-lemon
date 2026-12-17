@@ -1,0 +1,1 @@
+Q("cadillac-ct6",{},{"t":{"19V889":"Due to an Electronic Brake Control Module (EBCM) software error, the vehicle's Electronic Stability Control (ESC) and Antilock Brake System (ABS) may become disabled.","25V148":"The transmission may become damaged internally and cause the wheels to lock-up."},"m":{"2019":{"trans":["25V148"],"brakes":["19V889"]},"2020":{"trans":["25V148"]}}});

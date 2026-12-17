@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://asklenny.nocward.com/sitemap.xml
