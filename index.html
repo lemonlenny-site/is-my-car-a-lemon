@@ -155,7 +155,7 @@ a{color:var(--leaf);font-weight:700;text-underline-offset:3px}
   <div class="w"><p class="small" style="margin-top:16px" data-t="sl">Compared with cars of the same model year, 2013 to 2023. One model appears once, with its most extreme year.</p></div></section>
  <section id="how" style="border:0"><div class="w"><h2 data-t="hh">How the lemon score works</h2><div class="uc"><div><h3 data-t="a1">1. I count</h3><p data-t="h1p">I count the complaints owners filed with NHTSA, the U.S. auto safety agency, and divide by how many were sold. That way a best-seller isn't punished for being popular.</p></div><div><h3 data-t="a2">2. I compare</h3><p data-t="h2p">Then I compare it with the typical car of the same model year on this page. Three lemons is about average. Five means at least twice the usual rate.</p></div><div><h3 data-t="a3">3. What I can't tell you</h3><p data-t="h3p">Anyone can file a complaint, and news about a recall brings more of them. Sales are counted by calendar year, so model-year figures are my estimate. A high score doesn't mean your own car is defective, and it isn't a legal finding.</p></div></div><p id="tr"></p><p class="small" id="src"></p></div></section>
 </main>
-<div class="end"><div class="w"><img src="lenny.webp" alt="" width="150" height="150"><div><p class="big" style="font-size:clamp(28px,4vw,40px);margin:0 0 18px" data-t="eh">Want the stories behind the numbers?</p><a href="https://youtube.com/@TheLemonLenny" target="_blank" rel="noopener" data-t="ea">Watch Lemon Lenny on YouTube</a></div><p class="alt"><span data-t="ab">Made by Lemon Lenny, the YouTube channel about what it really feels like to own a car.</span><br><span data-t="pr">No account, no cookies, no tracking. The server keeps ordinary access logs.</span><br><span data-t="er">See a mistake? Tell me in a comment on any Lemon Lenny video.</span></p></div></div>
+<div class="end"><div class="w"><img src="lenny.webp" alt="" width="150" height="150"><div><p class="big" style="font-size:clamp(28px,4vw,40px);margin:0 0 18px" data-t="eh">Want the stories behind the numbers?</p><a href="https://youtube.com/@TheLemonLenny" target="_blank" rel="noopener" data-t="ea">Watch Lemon Lenny on YouTube</a></div><p class="alt"><span data-t="ab">Made by Lemon Lenny, the YouTube channel about what it really feels like to own a car.</span><br><span data-t="pr">No account, no cookies. Visits are counted anonymously; your VIN and IP address are not stored.</span><br><span data-t="er">See a mistake? Tell me in a comment on any Lemon Lenny video.</span></p></div></div>
 <canvas id="card" width="1080" height="1350"></canvas>
 <noscript><p class="w">This page needs JavaScript to look up your car.</p></noscript>
 <script src="data.js?v=9560d3bb"></script>
@@ -166,7 +166,7 @@ const T={en:{
  vlen:n=>`A VIN has 17 characters. This one has ${n}.`,verr:'That VIN has a typo in it. Check it against the dashboard or your insurance card.',vyok:'I can\'t match that VIN to a car on this page. Try typing the car instead.',vyil:y=>`That VIN belongs to a ${y}. This page covers 2013 to 2025.`,vbek:'Reading your VIN...',h1a:'Is my car a ',h1b:'lemon?',a1:'1. I count',a2:'2. I compare',a3:'3. What I can\'t tell you',
  yt:'Watch on YouTube',ex:'For example: ',share:'Share this car',copied:'Link copied',
  us:'326 models sold in the U.S., model years 2013 to 2025.',
- ab:'Made by Lemon Lenny, the YouTube channel about what it really feels like to own a car.',pr:'No account, no cookies, no tracking. The server keeps ordinary access logs.',er:'See a mistake? Tell me in a comment on any Lemon Lenny video.',
+ ab:'Made by Lemon Lenny, the YouTube channel about what it really feels like to own a car.',pr:'No account, no cookies. Visits are counted anonymously; your VIN and IP address are not stored.',er:'See a mistake? Tell me in a comment on any Lemon Lenny video.',
  h1:'Ask Lenny: Is My Car a Lemon?',lead:'Tell me what you drive. I\'ll show you how many complaints U.S. owners filed about it, what breaks, and when.',drive:'Or pick it from the list:',al:'Type your car',n3:'VIN check',vl1:'Or check your VIN',vph:'17-character VIN',vgo:'Check VIN',vnd:'It\'s on the dashboard by the windshield and on your insurance card. It stays in your browser.',vbos:'Type or paste your VIN first.',ph_:'2018 Honda CR-V',yok:'I don\'t have that one. Try just the make or the model.',save:'Save my lemon card',
  v:['','Barely a squeeze','A little sour','Middle of the bowl','Pucker up','That\'s a lemon'],
  l:['','Hardly anybody is complaining. Keep changing the oil and don\'t brag.','Some gripes, nothing unusual. I\'d keep it.','About what you\'d expect. Know the weak spots below.','More complaints than it should have. Read the next part before your next repair.','Owners complain about this one at least twice as often as a typical car its age. Keep every receipt.'],
@@ -212,7 +212,7 @@ const one=e=>N(Math.round(1e4/e.o)<100?Math.round(1e4/e.o):Math.round(1e3/e.o)*1
 const R1=n=>n==null?'':n<10?n.toLocaleString(L=='tr'?'tr-TR':'en-US',{maximumFractionDigits:1}):N(Math.round(n));
 const T10={};function top10(s){if(T10[s])return T10[s];const best=D.modeller.filter(m=>m.c!='van').map(m=>Object.entries(m.y).filter(([y,e])=>y<=2023&&e.p&&e.b>=20&&(s>0||e.n>=100)).map(([y,e])=>({m,y,x:e.x})).sort((a,b)=>s*(a.x-b.x))[0]).filter(Boolean);return T10[s]=best.sort((a,b)=>s*(a.x-b.x)).slice(0,10)}
 let tum=false,onceki=car,vin='',vinA='';
-function draw(){
+function draw(){sayA();
  if(car!=onceki){tum=false;onceki=car}fill();const t=T[L],e=car.y[yr],nm=`${yr} ${car.mk} ${car.ad}`,p=e.p;$('ara').placeholder=t.ph_;$('vin').placeholder=t.vph;vmesaj('');
  document.documentElement.lang=L;document.title=t.h1;
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t[x.dataset.t]);
@@ -290,7 +290,7 @@ let vbekle=false;
 function vmesaj(h){$('vmsg').hidden=!h;$('vmsg').textContent=h||'';$('vin').setAttribute('aria-invalid',!!h)}
 function vinGit(){const h=$('vin').value.toUpperCase().replace(/[^A-Z0-9]/g,''),w=h.replace(/[OQ]/g,'0').replace(/I/g,'1');vbekle=false;
  if(!h){vmesaj(T[L].vbos);$('vin').focus();return}
- const v=h.length==17&&hane(w)?w:h,c=vinCoz(v);if(c.m){vmesaj('');ornek=false;car=c.m;yr=c.y;vin=v;vinA=car.k+yr;$('vin').value=v;draw();git();return}
+ const v=h.length==17&&hane(w)?w:h,c=vinCoz(v);if(v.length==17&&hane(v)&&(c.m||VT.ok))say({t:'v',ok:c.m?1:0});if(c.m){vmesaj('');ornek=false;car=c.m;yr=c.y;vin=v;vinA=car.k+yr;$('vin').value=v;draw();git();return}
  vmesaj(c.h);if(v.length==17&&hane(v)&&!VT.ok)vbekle=true;else $('vin').focus()}
 $('vf').onsubmit=e=>{e.preventDefault();vinGit()};$('vin').oninput=()=>{vbekle=false;vmesaj('')};
 $('vbag').onclick=e=>{e.preventDefault();$('vf').scrollIntoView({block:'center'});$('vin').focus({preventScroll:true})};
@@ -316,6 +316,15 @@ $('pay').onclick=async()=>{const t=T[L],e=car.y[yr],u=location.href.split('#')[0
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:`${yr} ${car.mk} ${car.ad}: ${e.p?t.v[e.p]:t.v0}`,url:u})}catch(_){}return}
  try{await navigator.clipboard.writeText(u);b.textContent=t.copied;setTimeout(()=>b.textContent=T[L].share,2000)}catch(_){prompt('',u)}};
 document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const t=T[L];try{navigator.clipboard.writeText(vin).then(()=>{b.textContent=t.vkop;setTimeout(()=>b.textContent=T[L][b.dataset.t],2500)},()=>{})}catch(_){}window.open(b.dataset.u,'_blank','noopener')});
+// sayac: yalniz gunluk sayilar; VIN, IP, cerez yok
+const SAYAC='https://asklemon-sayac.asklemon-sayac.workers.dev/e';let sonA='';
+function say(o){try{const b=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon(SAYAC,b)))fetch(SAYAC,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}
+function sayA(){if(ornek||!car.y[yr])return;const k=car.k+'|'+yr;if(k!=sonA){sonA=k;say({t:'a',m:car.k,y:yr})}}
+function kaynak(){const v=new URLSearchParams(location.search).get('v');if(/^\d{1,4}$/.test(v||''))return 'v:'+(+v);let h='';try{h=new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./,'')}catch(e){}
+ if(!h||h==location.hostname.replace(/^www\./,''))return 'direct';
+ for(const[r,k]of[[/(^|\.)youtube\.com$|^youtu\.be$/,'youtube'],[/(^|\.)google\./,'google'],[/(^|\.)bing\.com$/,'bing'],[/(^|\.)facebook\.com$|^fb\.com$/,'facebook'],[/(^|\.)instagram\.com$/,'instagram'],[/(^|\.)reddit\.com$/,'reddit'],[/^(x\.com|t\.co|twitter\.com)$/,'x'],[/(^|\.)tiktok\.com$/,'tiktok']])if(r.test(h))return k;return 'other'}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="youtube.com/watch"],a[href*="youtu.be/"]');const m=a&&a.href.match(/(?:[?&]v=|youtu\.be\/)([\w-]{11})/);if(m)say({t:'k',id:m[1]})},true);
+say({t:'z',r:kaynak()});
 $('save').onclick=async()=>{const c=await card(),a=document.createElement('a');a.download=`lemon-card-${yr}-${car.k}.png`;a.href=c.toDataURL('image/png');a.click()};
 draw();
 </script>
